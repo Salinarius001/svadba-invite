@@ -16,12 +16,19 @@
     return guest.name;
   }
 
+  function guestCount(guest) {
+    if (!guest) return "";
+    if (guest.type === "group") return String((guest.members || []).length || 0);
+    return "1";
+  }
+
   function formUrl(guest, iframe) {
     var url = formBase + "?";
     if (iframe) url += "iframe=1&";
     if (guest) {
       url += "guest_name=" + encodeURIComponent(guestLabel(guest));
       url += "&invite_kind=" + encodeURIComponent(guest.type === "group" ? "group" : "single");
+      url += "&guest_count=" + encodeURIComponent(guestCount(guest));
       var who = guest.type === "group" ? (guest.members || []).join(", ") : guest.name;
       if (who) url += "&who_comes=" + encodeURIComponent(who);
     }
