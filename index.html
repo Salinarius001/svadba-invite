@@ -26,9 +26,8 @@
         <span class="amp">&amp;</span>
         <span>Надежда</span>
       </h1>
-      <p class="full-names">Исаев Вячеслав Михайлович<br>Мурзаева Надежда Андреевна</p>
       <p class="date">27 февраля 2027</p>
-      <p class="hint">Тестовая версия приглашения</p>
+      <p class="guest-hello" id="guest-hello" hidden></p>
     </section>
 
     <section class="card">
@@ -40,7 +39,8 @@
       </p>
       <ul class="facts">
         <li><strong>Дата:</strong> 27 февраля 2027</li>
-        <li><strong>Время и место:</strong> сообщим дополнительно</li>
+        <li><strong>Место:</strong> ресторан «Белый рояль»</li>
+        <li><strong>Адрес:</strong> Казанское шоссе, 25В</li>
       </ul>
     </section>
 
@@ -49,11 +49,13 @@
       <p class="lead">Займёт меньше минуты. Можно выбрать несколько напитков.</p>
       <iframe
         class="rsvp-frame"
+        id="rsvp-frame"
         title="Анкета гостя"
         src="https://forms.yandex.ru/u/6b294786de8ec35e291946ef/?iframe=1">
       </iframe>
-      <p class="lead">Если анкета не открылась, нажмите <a href="https://forms.yandex.ru/u/6b294786de8ec35e291946ef/" target="_blank" rel="noopener">сюда</a>.</p>
+      <p class="lead">Если анкета не открылась, нажмите <a id="form-fallback" href="https://forms.yandex.ru/u/6b294786de8ec35e291946ef/" target="_blank" rel="noopener">сюда</a>.</p>
     </section>
   </main>
+  <script src="invite.js"></script>
 </body>
 </html>
